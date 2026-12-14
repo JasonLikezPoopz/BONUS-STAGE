@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5c94fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fare Quest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>Fare Quest</title>
-<meta name="claude:search" content="An 8-bit retro travel game where a pixel traveler walks a world map to pick a starting city and a destination. Set dates, trip length, travelers, cabin, stops and preferred airlines, then press start to fly there and open pre-filled fare searches on Google Flights, Kayak, Skyscanner, Expedia, Slickdeals and airline sites, plus train, bus and driving options for short trips. Looks like a classic handheld console with a chunky pixel map, sprites and dialog boxes.">
+<meta name="claude:search" content="An 8-bit retro travel game where a pixel traveler walks a world map to pick a starting city and a destination. Set dates, trip length, travelers, cabin, stops and preferred airlines, then press start to fly there and open pre-filled fare searches, and watch routes for push alerts on new deals on Google Flights, Kayak, Skyscanner, Expedia, Slickdeals and airline sites, plus train, bus and driving options for short trips. Looks like a classic handheld console with a chunky pixel map, sprites and dialog boxes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -12,11 +20,13 @@
 :root{color-scheme:light;--sky:#5c94fc;--ink:#fcfcfc;--blk:#000;--gold:#f8b800;--red:#d82800;--grn:#00a800;--dirt:#c84c0c;--shell:#bcbcbc;--px:'Press Start 2P',monospace;--vt:'VT323',monospace}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:21px/1.2 var(--vt);overflow-x:clip}
+body{margin:0;background:var(--sky);color:var(--ink);font:21px/1.2 var(--vt);overflow-x:clip;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);-webkit-text-size-adjust:100%}
+button,a,input,select,summary{touch-action:manipulation}
+.pad,.pad *,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 a{color:var(--gold)}
 button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{position:relative;padding:28px 16px 14px;text-align:center;overflow:hidden}
+header{position:relative;padding:calc(28px + env(safe-area-inset-top)) 16px 14px;text-align:center;overflow:hidden}
 header svg{position:absolute;image-rendering:pixelated;opacity:.95}
 h1{font:clamp(26px,5vw,46px)/1.05 var(--px);margin:0;color:#fff;text-shadow:4px 4px 0 #000;position:relative}
 .tag{position:relative;margin:12px auto 0;max-width:62ch;font-size:22px;color:#000}
@@ -38,7 +48,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;imag
 .pill{display:flex;flex-direction:column;align-items:center;gap:6px;font:10px var(--px);color:#4c4c5c}
 .pill button{width:62px;height:20px;border-radius:10px;border:0;background:#5c5c6c;transform:rotate(-20deg);cursor:pointer;box-shadow:inset 0 -3px 0 #2c2c3c}
 .ab{display:flex;gap:14px;transform:rotate(-20deg)}
-.ab div{display:flex;flex-direction:column;align-items:center;gap:6px;font:12px var(--px);color:#7c0020}
+.ab div{display:flex;flex-direction:column;align-items:center;gap:6px;font:13px var(--px);color:#7c0020}
 .ab button{width:58px;height:58px;border-radius:50%;border:0;background:#a8003c;color:#fff;font:16px var(--px);cursor:pointer;box-shadow:inset -4px -5px 0 #680020,3px 3px 0 #000}
 .ab button:active{transform:translate(2px,2px);box-shadow:inset -4px -5px 0 #680020}
 .keys{margin-top:12px;font-size:19px;color:#3c3c4c;text-align:center}
@@ -88,7 +98,40 @@ input[type=date]{color-scheme:dark}
 .note{font-size:18px;color:#9c9cac;margin:10px 0 0}
 footer{margin-top:40px;height:96px;background:linear-gradient(var(--grn) 0 18px,#005800 18px 22px,var(--dirt) 22px);position:relative}
 footer::before{content:"";position:absolute;inset:22px 0 0;background:repeating-linear-gradient(90deg,transparent 0 30px,#000 30px 32px),repeating-linear-gradient(transparent 0 22px,#000 22px 24px);opacity:.35}
+footer{height:calc(96px + env(safe-area-inset-bottom))}
 footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:#fce0a8;font-size:19px}
+#alerts{max-width:1240px;margin:22px auto 0;padding:0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btns button[hidden]{display:none}
+.watch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 6px 12px;border-left:6px solid var(--gold);margin:8px 0;background:#1c1c2c}
+.watch button{min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;font:20px var(--vt);color:#dcdcdc;min-height:44px;cursor:pointer}
+.chk input{width:24px;min-height:24px;height:24px;accent-color:var(--gold)}
+textarea{width:100%;min-height:110px;background:#1c1c2c;color:#fff;border:3px solid #7c7c8c;font:16px/1.3 monospace;padding:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center}
+ol{padding-left:1.3em;color:#dcdcdc}ol li{margin:6px 0}
+@media(max-width:600px){
+ header{padding:calc(16px + env(safe-area-inset-top)) 12px 6px}
+ header svg{display:none}
+ .tag{font-size:19px;margin-top:8px}
+ main{padding:4px 8px 0;gap:14px}
+ .shell{padding:10px;border-radius:12px 12px 34px 12px}
+ .bezel{padding:8px;border-radius:8px 8px 18px 8px}
+ .led,.keys{display:none}
+ .say{font-size:20px;min-height:70px;padding:8px 10px;margin-top:10px}
+ .pad{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;row-gap:4px;margin-top:12px;padding:0 4px}
+ .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}
+ .ab{margin-right:6px}
+ .mid{grid-column:1/-1;grid-row:2;justify-content:center;padding-bottom:6px}
+ .box{padding:14px}
+ .row{gap:8px}
+ h2{font-size:13px}
+ #loot,#alerts{padding:0 8px}
+ .site{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}
+ .coin{width:20px;height:20px}
+ .site a{padding:12px 8px}
+ .tr{grid-template-columns:4em minmax(0,1fr) 4em}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -142,7 +185,7 @@ footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:
       <div class="f rt"><label for="ret">Return</label><input id="ret" type="date"></div>
     </div>
     <div class="row">
-      <div class="f rt"><label for="nights">Length (nights)</label><input id="nights" type="number" min="1" max="90" placeholder="e.g. 7"></div>
+      <div class="f rt"><label for="nights">Nights</label><input id="nights" type="number" min="1" max="90" placeholder="e.g. 7"></div>
       <div class="f"><label for="flex">Date wiggle</label><select id="flex"><option value="0">Exact dates</option><option value="1">± 1 day</option><option value="3" selected>± 3 days</option><option value="m">Whole month</option></select></div>
     </div>
     <p class="hint" id="dhint">No dates? I'll look about 3 weeks out with flexible dates.</p>
@@ -152,7 +195,7 @@ footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:
     </div>
     <div class="row">
       <div class="f"><label for="stops">Stops</label><select id="stops"><option value="any">Any</option><option value="0">Nonstop only</option><option value="1">1 stop max</option></select></div>
-      <div class="f"><label for="budget">Budget total $</label><input id="budget" type="number" min="0" step="50" placeholder="optional"></div>
+      <div class="f"><label for="budget">Budget $</label><input id="budget" type="number" min="0" step="50" placeholder="optional"></div>
     </div>
     <div class="f"><label id="airL">Preferred airlines</label><div class="chips" id="air" role="group" aria-labelledby="airL"></div></div>
     <div class="f"><label for="ground">Ground travel</label><select id="ground"><option value="auto">Show when it makes sense</option><option value="always">Always show</option><option value="off">Flights only</option></select></div>
@@ -161,6 +204,32 @@ footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:
 </main>
 
 <section id="loot" hidden aria-live="polite"></section>
+
+<section id="alerts">
+  <div class="box">
+    <h2>DEAL ALERTS</h2>
+    <p class="note" id="alStatus" style="margin-top:0"></p>
+    <div id="watches"></div>
+    <label class="chk"><input type="checkbox" id="anyOrigin"> Alert me for deals from any city, not just my start</label>
+    <div class="btns">
+      <button type="button" class="copy" id="watchBtn">★ WATCH THIS ROUTE</button>
+      <button type="button" class="copy" id="pushBtn" hidden>TURN ON NOTIFICATIONS</button>
+      <button type="button" class="copy" id="setupBtn">COPY ALERT SETUP</button>
+    </div>
+    <textarea id="setupTxt" readonly hidden aria-label="Alert setup to paste into GitHub"></textarea>
+    <details>
+      <summary>How to get alerts on your iPhone</summary>
+      <ol>
+        <li>Open <a href="https://jasonlikezpoopz.github.io/BONUS-STAGE/" target="_blank" rel="noopener">jasonlikezpoopz.github.io/BONUS-STAGE</a> in Safari.</li>
+        <li>Tap Share, then <b>Add to Home Screen</b>. Open Fare Quest from your home screen.</li>
+        <li>Tap <b>TURN ON NOTIFICATIONS</b> and allow them.</li>
+        <li>Pick a route and tap <b>★ WATCH THIS ROUTE</b>. Your budget, split per traveler, becomes the price limit.</li>
+        <li>Tap <b>COPY ALERT SETUP</b> and paste it into the <a href="https://github.com/JasonLikezPoopz/BONUS-STAGE/settings/secrets/actions" target="_blank" rel="noopener">GitHub secret</a> named FAREQUEST_CONFIG. Copy and paste it again whenever you change your watch list.</li>
+      </ol>
+      <p class="note">Every 3 hours, GitHub checks Slickdeals, Secret Flying and The Flight Deal for new posts that match a watched route, and sends a notification for each one. Tapping it opens the deal.</p>
+    </details>
+  </div>
+</section>
 
 <footer><p>Fare Quest builds pre-filled searches. Live prices, availability and bookings are on each site; fare ranges here are rough estimates.</p></footer>
 
@@ -523,13 +592,67 @@ function reveal(){
     estHtml=`<div><h3>Typical fare</h3><div class="big">${fmt$(est.lo)} – ${fmt$(est.hi)}</div><div class="bar" role="img" aria-label="Estimated fare range${q.budget?' with your budget marked':''}"><span style="left:${pct(est.lo)}%;width:${pct(est.hi)-pct(est.lo)}%"></span>${q.budget?`<i style="left:${pct(q.budget)}%"></i>`:''}</div>
       <p class="note">A rough estimate for ${q.pax} traveler${q.pax>1?'s':''}, ${q.cabin==='economy'?'economy':cabWord.trim()}, ${q.round?'round trip':'one way'}, from distance and season. It is not a live price. ${q.budget?`The red mark is your $${q.budget.toLocaleString('en-US')} budget. ${verdict}`:''}</p></div>`}
   const loot=$('loot');loot.hidden=false;
-  loot.innerHTML=`<div class="box"><div class="top"><div><h2>STAGE CLEAR! ${esc(fName.toUpperCase())} → ${esc(tName.toUpperCase())}</h2><p style="margin:0">${esc(when)} · ${q.pax} adult${q.pax>1?'s':''}${airNames.length?' · '+esc(airNames.join(', ')):''}${km?` · ${Math.round(km).toLocaleString('en-US')} km`:''}</p></div><button type="button" class="copy" id="cp">COPY LINKS</button></div>
+  loot.innerHTML=`<div class="box"><div class="top"><div><h2>STAGE CLEAR! ${esc(fName.toUpperCase())} → ${esc(tName.toUpperCase())}</h2><p style="margin:0">${esc(when)} · ${q.pax} adult${q.pax>1?'s':''}${airNames.length?' · '+esc(airNames.join(', ')):''}${km?` · ${Math.round(km).toLocaleString('en-US')} km`:''}</p></div><div class="btns" style="margin:0"><button type="button" class="copy" id="wt">★ WATCH</button><button type="button" class="copy" id="cp">COPY LINKS</button></div></div>
     <div class="est" style="margin-top:18px">${estHtml}<div><h3>Hunter's tips</h3><ul class="tips">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
     <div class="lgrid"><div class="box"><h2>FLIGHT SEARCH</h2>${list(engines)}</div><div class="box"><h2>DEAL HUNTERS</h2>${list(hunters,'r')}</div>
     ${direct.length?`<div class="box"><h2>FLY DIRECT</h2>${list(direct,'g')}</div>`:''}${ground}</div>`;
   const all=[...engines,...hunters,...direct];
   $('cp').onclick=async()=>{const txt=`${fName} → ${tName} (${when})\n`+all.map(([n,,u])=>`${n}: ${u}`).join('\n');try{await navigator.clipboard.writeText(txt);$('cp').textContent='COPIED!'}catch(e){$('cp').textContent='COPY BLOCKED'}setTimeout(()=>$('cp').textContent='COPY LINKS',1800)};
+  $('wt').onclick=addWatch;
   loot.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});save()}
+
+/* ---------- deal alerts ---------- */
+const APP_URL='https://jasonlikezpoopz.github.io/BONUS-STAGE/';
+const VAPID='BDuUVK-jxSR2z0mUmzwg4XhlAQP5c3stf2K8u_gnyQITVCOlvfht-EtxZWHEmETwcZ6uf5eat2RbSSlGoPFuGVM';
+const WKEY='farequest.watch.v1',SKEY='farequest.sub.v1';
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let watches=rd(WKEY)||[],sub=rd(SKEY),swReg=null,alMsg='';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pushOK=()=>!!swReg&&'PushManager' in window&&'Notification' in window;
+function renderAlerts(){
+  $('watches').innerHTML=watches.length?watches.map((w,i)=>`<div class="watch"><span>${esc(w.from?w.from:'Any city')} → ${esc(w.to)}${w.max?` · under $${esc(w.max)}`:''}</span><button type="button" data-i="${i}" aria-label="Stop watching ${esc(w.to)}">✕</button></div>`).join(''):'<p class="note">No routes watched yet. Pick a destination and tap ★ WATCH THIS ROUTE.</p>';
+  let st;
+  if(alMsg)st=alMsg;
+  else if(!swReg)st=`Push alerts work in the installed app. On your iPhone, open ${APP_URL} in Safari, tap Share, then Add to Home Screen.`;
+  else if(iOS&&!standalone)st='Almost there: tap Share, then Add to Home Screen, and open Fare Quest from your home screen to turn on alerts.';
+  else if(!pushOK())st='This browser can\'t receive push notifications.';
+  else if(Notification.permission==='denied')st='Notifications are blocked. Turn them on in Settings, Notifications, Fare Quest.';
+  else if(Notification.permission==='granted'&&sub)st=`Notifications are on for this device. Watching ${watches.length} route${watches.length===1?'':'s'}.`;
+  else st='Tap TURN ON NOTIFICATIONS to get alerts on this device.';
+  $('alStatus').textContent=st;
+  $('pushBtn').hidden=!(pushOK()&&(!iOS||standalone));
+  $('pushBtn').textContent=sub&&'Notification' in window&&Notification.permission==='granted'?'SEND TEST ALERT':'TURN ON NOTIFICATIONS'}
+function flash(m){alMsg=m;renderAlerts();setTimeout(()=>{alMsg='';renderAlerts()},4000)}
+function addWatch(){
+  const t=parsePlace($('to').value)||to,f=parsePlace($('from').value)||from;
+  if(!t){sfx.no();flash('Pick a destination first: walk to a town and press B, or type one in the quest log.');$('alerts').scrollIntoView({block:'nearest'});return}
+  const any=$('anyOrigin').checked,b=+$('budget').value||0,p=+$('pax').value||1;
+  const w={to:t.n,toCode:t.c||null,from:any||!f?null:f.n,fromCode:any||!f?null:f.c||null,max:b?Math.round(b/p):null};
+  if(watches.some(x=>x.to===w.to&&x.from===w.from)){watches=watches.map(x=>x.to===w.to&&x.from===w.from?w:x)}else watches.push(w);
+  wr(WKEY,watches);sfx.dest();flash(`Watching ${w.from||'any city'} → ${w.to}. Copy the alert setup to GitHub so the checker knows.`);
+  $('alerts').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('watchBtn').onclick=addWatch;
+$('watches').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;watches.splice(+b.dataset.i,1);wr(WKEY,watches);beep(330,.08);renderAlerts()});
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+$('pushBtn').onclick=async()=>{
+  try{
+    if(sub&&Notification.permission==='granted'){await swReg.showNotification('Fare Quest test ✈',{body:'This is how deal alerts will look.',icon:'icons/icon-192.png'});return}
+    const perm=await Notification.requestPermission();if(perm!=='granted'){renderAlerts();return}
+    const reg=await navigator.serviceWorker.ready;
+    const s=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+    sub=s.toJSON();wr(SKEY,sub);sfx.win();
+    reg.showNotification('Fare Quest',{body:'Notifications are on! Now watch a route and copy the alert setup to GitHub.',icon:'icons/icon-192.png'});
+    flash('Notifications are on. Next: watch a route, then COPY ALERT SETUP.')
+  }catch(e){flash('Couldn\'t turn on notifications here ('+(e&&e.message||'unknown error')+').')}};
+$('setupBtn').onclick=async()=>{
+  const txt=JSON.stringify({v:1,subs:sub?[sub]:[],watches});
+  const ta=$('setupTxt');ta.hidden=false;ta.value=txt;
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){ta.focus();ta.select()}
+  flash(!sub?'Copied your watch list, but this device isn\'t signed up for notifications yet. Turn them on in the installed app first.':ok?'Copied! Paste it into the FAREQUEST_CONFIG secret on GitHub.':'Select all the text below, copy it, and paste it into the FAREQUEST_CONFIG secret on GitHub.')};
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;renderAlerts()}).catch(()=>{})}catch(e){}}
+renderAlerts();
 
 load();
 if(!from&&!to)say.innerHTML='';

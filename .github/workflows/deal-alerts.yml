@@ -1,0 +1,40 @@
+name: Deal alerts
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test notification to your phone
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: deal-alerts
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix alerts --no-audit --no-fund
+      - run: node alerts/check.mjs
+        env:
+          FAREQUEST_CONFIG: ${{ secrets.FAREQUEST_CONFIG }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          TEST: ${{ inputs.test }}
+      - name: Remember deals already sent
+        run: |
+          if ! git diff --quiet alerts/seen.json; then
+            git config user.name "fare-quest-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add alerts/seen.json
+            git commit -m "Update seen deals"
+            git push
+          fi
