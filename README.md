@@ -1,6 +1,6 @@
 # Fare Quest
 
-An 8-bit travel deal hunter. Walk a pixel traveler around the world map, press **A** at a town to set your start and **B** to set your destination. Fill in the quest log (dates or trip length, date flexibility, travelers, cabin, stops, budget, preferred airlines, ground travel), then press **START**.
+An 8-bit travel deal hunter. The whole screen is the game console. Walk a pixel traveler around the world map, press **A** at a town to set your start and **B** to set your destination. Tap **TRIP** to open trip options (dates or trip length, date flexibility, travelers, cabin, stops, budget, preferred airlines, ground travel), then press **START**. Trip options, deal results and alerts open as pop-up panels.
 
 The traveler flies to the destination and you get a results screen with:
 

@@ -20,38 +20,19 @@
 :root{color-scheme:light;--sky:#5c94fc;--ink:#fcfcfc;--blk:#000;--gold:#f8b800;--red:#d82800;--grn:#00a800;--dirt:#c84c0c;--shell:#bcbcbc;--px:'Press Start 2P',monospace;--vt:'VT323',monospace}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:21px/1.2 var(--vt);overflow-x:clip;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);-webkit-text-size-adjust:100%}
+html,body{height:100%}
+body{margin:0;background:var(--shell);overflow:hidden;overscroll-behavior:none;color:var(--ink);font:21px/1.2 var(--vt);overflow-x:clip;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);-webkit-text-size-adjust:100%}
 button,a,input,select,summary{touch-action:manipulation}
-.pad,.pad *,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 a{color:var(--gold)}
 button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{position:relative;padding:calc(28px + env(safe-area-inset-top)) 16px 14px;text-align:center;overflow:hidden}
-header svg{position:absolute;image-rendering:pixelated;opacity:.95}
-h1{font:clamp(26px,5vw,46px)/1.05 var(--px);margin:0;color:#fff;text-shadow:4px 4px 0 #000;position:relative}
-.tag{position:relative;margin:12px auto 0;max-width:62ch;font-size:22px;color:#000}
-main{max-width:1240px;margin:0 auto;padding:8px 16px 0;display:grid;gap:20px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
-@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}}
-.shell{background:var(--shell);border-radius:14px 14px 48px 14px;padding:16px;box-shadow:inset -6px -6px 0 #8c8c8c,inset 6px 6px 0 #e4e4e4,6px 6px 0 #000}
-.bezel{background:#3c3c4c;border-radius:10px 10px 30px 10px;padding:14px 18px 10px;position:relative}
-.led{display:flex;align-items:center;gap:6px;font:10px var(--px);color:#9c9cac;margin-bottom:8px}
-.led i{width:8px;height:8px;border-radius:50%;background:#e40058;box-shadow:0 0 6px #e40058}
-canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;background:#0058f8;cursor:pointer;touch-action:none}
-.say{margin-top:12px;background:#000;border:4px solid #fff;box-shadow:0 0 0 4px #000;border-radius:6px;padding:10px 14px;min-height:76px;font-size:22px}
 .say b{color:var(--gold);font-weight:400}
-.pad{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}
 .dpad button{background:#222;border:0;color:#666;font:14px var(--px);cursor:pointer;touch-action:none}
 .dpad button:active,.dpad button.on{background:#444}
-.dpad .u{grid-area:1/2;border-radius:6px 6px 0 0}.dpad .l{grid-area:2/1;border-radius:6px 0 0 6px}.dpad .c{grid-area:2/2;pointer-events:none}.dpad .r{grid-area:2/3;border-radius:0 6px 6px 0}.dpad .d{grid-area:3/2;border-radius:0 0 6px 6px}
-.mid{display:flex;gap:14px}
-.pill{display:flex;flex-direction:column;align-items:center;gap:6px;font:10px var(--px);color:#4c4c5c}
-.pill button{width:62px;height:20px;border-radius:10px;border:0;background:#5c5c6c;transform:rotate(-20deg);cursor:pointer;box-shadow:inset 0 -3px 0 #2c2c3c}
-.ab{display:flex;gap:14px;transform:rotate(-20deg)}
+.dpad .u{grid-area:1/2;border-radius:6px 6px 0 0}.dpad .l{grid-area:2/1;border-radius:6px 0 0 6px}.dpad .c{grid-area:2/2;background:#222}.dpad .r{grid-area:2/3;border-radius:0 6px 6px 0}.dpad .d{grid-area:3/2;border-radius:0 0 6px 6px}
 .ab div{display:flex;flex-direction:column;align-items:center;gap:6px;font:13px var(--px);color:#7c0020}
 .ab button{width:58px;height:58px;border-radius:50%;border:0;background:#a8003c;color:#fff;font:16px var(--px);cursor:pointer;box-shadow:inset -4px -5px 0 #680020,3px 3px 0 #000}
 .ab button:active{transform:translate(2px,2px);box-shadow:inset -4px -5px 0 #680020}
-.keys{margin-top:12px;font-size:19px;color:#3c3c4c;text-align:center}
 .box{background:#000;border:4px solid #fff;box-shadow:0 0 0 4px #000,8px 8px 0 4px rgba(0,0,0,.35);border-radius:8px;padding:18px}
 h2{font:15px/1.4 var(--px);margin:0 0 14px;color:var(--gold)}
 h3{font:13px/1.4 var(--px);margin:0 0 10px;color:#fff}
@@ -70,8 +51,6 @@ input[type=date]{color-scheme:dark}
 .go{width:100%;min-height:56px;margin-top:6px;background:var(--red);color:#fff;border:4px solid #fff;font:15px var(--px);cursor:pointer;box-shadow:4px 4px 0 #fff3}
 .go:hover{background:#f83800}
 .hint{font-size:18px;color:#9c9cac;margin:4px 0 0}
-#loot{max-width:1240px;margin:22px auto 0;padding:0 16px}
-#loot[hidden]{display:none}
 .lgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:20px}
 .est{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:700px){.est{grid-template-columns:minmax(0,1fr)}}
@@ -96,11 +75,6 @@ input[type=date]{color-scheme:dark}
 .copy{background:#fff;color:#000;border:0;font:12px var(--px);padding:12px 14px;cursor:pointer;min-height:44px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .note{font-size:18px;color:#9c9cac;margin:10px 0 0}
-footer{margin-top:40px;height:96px;background:linear-gradient(var(--grn) 0 18px,#005800 18px 22px,var(--dirt) 22px);position:relative}
-footer::before{content:"";position:absolute;inset:22px 0 0;background:repeating-linear-gradient(90deg,transparent 0 30px,#000 30px 32px),repeating-linear-gradient(transparent 0 22px,#000 22px 24px);opacity:.35}
-footer{height:calc(96px + env(safe-area-inset-bottom))}
-footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:#fce0a8;font-size:19px}
-#alerts{max-width:1240px;margin:22px auto 0;padding:0 16px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .btns button[hidden]{display:none}
 .watch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 6px 12px;border-left:6px solid var(--gold);margin:8px 0;background:#1c1c2c}
@@ -110,68 +84,76 @@ footer p{position:relative;margin:0;padding:44px 16px 0;text-align:center;color:
 textarea{width:100%;min-height:110px;background:#1c1c2c;color:#fff;border:3px solid #7c7c8c;font:16px/1.3 monospace;padding:8px}
 details{margin-top:10px}summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center}
 ol{padding-left:1.3em;color:#dcdcdc}ol li{margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.dpad,.dpad *,.ab,.ab *,.pills,.pills *,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.shell{position:fixed;inset:0;display:grid;gap:10px;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:var(--shell);box-shadow:inset -8px -8px 0 #8c8c8c,inset 8px 8px 0 #e4e4e4;
+ grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"brand brand brand" "screen screen screen" "say say say" "dpad . ab" "pills pills pills"}
+.brand{grid-area:brand;display:flex;align-items:center;gap:10px;padding:2px 4px}
+.brand i{width:10px;height:10px;border-radius:50%;background:#e40058;box-shadow:0 0 6px #e40058}
+h1{margin:0;font:15px var(--px);color:#3c3c5c}
+.bezel{grid-area:screen;min-height:0;background:#3c3c4c;border-radius:10px 10px 28px 10px;padding:10px;display:flex}
+canvas{display:block;width:100%;height:100%;min-height:0;image-rendering:pixelated;image-rendering:crisp-edges;background:#0058f8;cursor:pointer;touch-action:none}
+.say{grid-area:say;background:#000;border:4px solid #fff;box-shadow:0 0 0 4px #000;border-radius:6px;padding:8px 12px;min-height:76px;font-size:20px;line-height:1.25}
+.say button{margin-top:6px;background:var(--gold);color:#000;border:0;font:13px var(--px);padding:10px 12px;min-height:40px;cursor:pointer}
+.dpad{grid-area:dpad;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);align-self:center}
+.ab{grid-area:ab;display:flex;gap:16px;transform:rotate(-20deg);align-self:center;padding:0 6px}
+.pills{grid-area:pills;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.pill{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:6px 4px;min-width:72px;min-height:44px;font:12px var(--px);color:#4c4c5c;cursor:pointer}
+.pill i{width:56px;height:18px;border-radius:9px;background:#5c5c6c;transform:rotate(-20deg);box-shadow:inset 0 -3px 0 #2c2c3c}
+.pill.go2 i{background:var(--red);box-shadow:inset 0 -3px 0 #881400}
+.pill:active i{transform:rotate(-20deg) translateY(2px)}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+.sheet[hidden]{display:none}
+.panel{width:min(100%,640px);max-height:100%;overflow:auto;overscroll-behavior:contain;animation:up .16s steps(4)}
+.wide .panel{width:min(100%,1100px)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:#000;margin:-18px -18px 12px;padding:14px 18px 10px;z-index:1;border-bottom:2px dashed #3c3c4c}
+.hd h2{margin:0}
+.x{min-width:44px;min-height:44px;background:#fff;color:#000;border:0;font:16px var(--px);cursor:pointer}
+#loot .box{border:0;box-shadow:none;padding:0;background:none;border-radius:0}
+#loot .lgrid{margin-top:16px}
+#loot .lgrid>.box{border-top:4px dashed #3c3c4c;padding-top:14px}
+@media(orientation:landscape) and (min-width:640px){
+ .shell{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"dpad brand ab" "dpad screen ab" "dpad say ab" "dpad pills ab";column-gap:28px;padding-left:calc(28px + env(safe-area-inset-left));padding-right:calc(28px + env(safe-area-inset-right))}
+ .say{min-height:60px}
+}
+@media(orientation:landscape) and (max-height:560px){.brand{display:none}.shell{grid-template-areas:"dpad screen ab" "dpad screen ab" "dpad say ab" "dpad pills ab";gap:6px}.say{min-height:0;font-size:18px;padding:4px 10px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.pill{min-height:0;padding:2px}}
 @media(max-width:600px){
- header{padding:calc(16px + env(safe-area-inset-top)) 12px 6px}
- header svg{display:none}
- .tag{font-size:19px;margin-top:8px}
- main{padding:4px 8px 0;gap:14px}
- .shell{padding:10px;border-radius:12px 12px 34px 12px}
- .bezel{padding:8px;border-radius:8px 8px 18px 8px}
- .led,.keys{display:none}
- .say{font-size:20px;min-height:70px;padding:8px 10px;margin-top:10px}
- .pad{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;row-gap:4px;margin-top:12px;padding:0 4px}
- .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}
- .ab{margin-right:6px}
- .mid{grid-column:1/-1;grid-row:2;justify-content:center;padding-bottom:6px}
- .box{padding:14px}
- .row{gap:8px}
- h2{font-size:13px}
- #loot,#alerts{padding:0 8px}
- .site{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}
- .coin{width:20px;height:20px}
- .site a{padding:12px 8px}
+ .box{padding:14px}.hd{top:-14px;margin:-14px -14px 10px;padding:12px 14px 8px}
+ .row{gap:8px}h2{font-size:13px}
+ .site{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}.coin{width:20px;height:20px}.site a{padding:12px 8px}
  .tr{grid-template-columns:4em minmax(0,1fr) 4em}
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:360px){.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}.ab button{width:50px;height:50px}.pill{min-width:64px}}
 </style>
 </head>
 <body>
-<header>
-  <svg width="96" height="40" viewBox="0 0 24 10" style="left:4%;top:18px" aria-hidden="true"><path fill="#fff" d="M6 2h6v1h2v1h3v1h2v1h1v3H2V7h1V5h1V4h2z"/><path fill="#3cbcfc" d="M3 8h17v1H3z"/></svg>
-  <svg width="120" height="50" viewBox="0 0 24 10" style="right:5%;top:40px" aria-hidden="true"><path fill="#fff" d="M6 2h6v1h2v1h3v1h2v1h1v3H2V7h1V5h1V4h2z"/><path fill="#3cbcfc" d="M3 8h17v1H3z"/></svg>
-  <h1>FARE QUEST</h1>
-  <p class="tag">Walk your traveler to a town, press A to start there and B to make it your destination. Set your trip, then press START to hunt for the cheapest way to get there.</p>
-</header>
+<div class="shell" aria-label="Fare Quest game console">
+  <div class="brand"><i></i><h1>FARE QUEST</h1></div>
+  <div class="bezel"><canvas id="scr" width="320" height="180" tabindex="0" aria-label="Pixel world map. Use arrow keys to walk, Z to set start, X to set destination, M for the whole world."></canvas></div>
+  <div class="say" id="say" aria-live="polite">Loading the world…</div>
+  <div class="dpad" aria-label="Direction pad">
+    <button class="u" data-k="u" aria-label="Up">▲</button>
+    <button class="l" data-k="l" aria-label="Left">◀</button>
+    <span class="c" aria-hidden="true"></span>
+    <button class="r" data-k="r" aria-label="Right">▶</button>
+    <button class="d" data-k="d" aria-label="Down">▼</button>
+  </div>
+  <div class="ab">
+    <div><button id="bB" aria-label="B: set destination">B</button>DEST</div>
+    <div><button id="bA" aria-label="A: set start">A</button>START</div>
+  </div>
+  <div class="pills">
+    <button type="button" class="pill" id="bSel"><i></i>MAP</button>
+    <button type="button" class="pill" data-open="quest"><i></i>TRIP</button>
+    <button type="button" class="pill" data-open="alerts"><i></i>ALERTS</button>
+    <button type="button" class="pill go2" id="bSt"><i></i>START</button>
+  </div>
+</div>
 
-<main>
-  <section class="shell" aria-label="Game console">
-    <div class="bezel">
-      <div class="led"><i></i>POWER &nbsp;·&nbsp; WORLD MAP</div>
-      <canvas id="scr" width="320" height="180" tabindex="0" aria-label="Pixel world map. Use arrow keys to walk, Z to set start, X to set destination, M for the whole world."></canvas>
-    </div>
-    <div class="say" id="say" aria-live="polite">Loading the world…</div>
-    <div class="pad">
-      <div class="dpad" aria-label="Direction pad">
-        <button class="u" data-k="u" aria-label="Up">▲</button>
-        <button class="l" data-k="l" aria-label="Left">◀</button>
-        <button class="c" tabindex="-1" aria-hidden="true"></button>
-        <button class="r" data-k="r" aria-label="Right">▶</button>
-        <button class="d" data-k="d" aria-label="Down">▼</button>
-      </div>
-      <div class="mid">
-        <div class="pill"><button id="bSel" aria-label="Select: toggle world map"></button>MAP</div>
-        <div class="pill"><button id="bSt" aria-label="Start: search fares"></button>START</div>
-      </div>
-      <div class="ab">
-        <div><button id="bB" aria-label="B: set destination">B</button>DEST</div>
-        <div><button id="bA" aria-label="A: set start">A</button>START</div>
-      </div>
-    </div>
-    <p class="keys">Arrows/WASD walk · Shift runs · Z = A · X = B · M = map · Enter = search · click or tap a town to walk there</p>
-  </section>
-
-  <form class="box" id="quest" autocomplete="off">
-    <h2>QUEST LOG</h2>
+<div class="sheet" id="sh-quest" role="dialog" aria-modal="true" aria-labelledby="qT" hidden>
+  <form class="panel box" id="quest" autocomplete="off">
+    <div class="hd"><h2 id="qT">TRIP OPTIONS</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
     <div class="row">
       <div class="f"><label for="from">From</label><input id="from" list="cities" placeholder="Walk there or type JFK"></div>
       <div class="f"><label for="to">To</label><input id="to" list="cities" placeholder="Walk there or type LHR"></div>
@@ -200,14 +182,17 @@ ol{padding-left:1.3em;color:#dcdcdc}ol li{margin:6px 0}
     <div class="f"><label id="airL">Preferred airlines</label><div class="chips" id="air" role="group" aria-labelledby="airL"></div></div>
     <div class="f"><label for="ground">Ground travel</label><select id="ground"><option value="auto">Show when it makes sense</option><option value="always">Always show</option><option value="off">Flights only</option></select></div>
     <button class="go" type="submit">▶ PRESS START</button>
+    <p class="note">Fare Quest builds pre-filled searches. Live prices, availability and booking are on each site. Fare ranges here are rough estimates.</p>
   </form>
-</main>
+</div>
 
-<section id="loot" hidden aria-live="polite"></section>
+<div class="sheet wide" id="sh-loot" role="dialog" aria-modal="true" aria-labelledby="lT" hidden>
+  <div class="panel box"><div class="hd"><h2 id="lT">DEALS</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="loot" aria-live="polite"></div></div>
+</div>
 
-<section id="alerts">
-  <div class="box">
-    <h2>DEAL ALERTS</h2>
+<div class="sheet" id="sh-alerts" role="dialog" aria-modal="true" aria-labelledby="aT" hidden>
+  <div class="panel box">
+    <div class="hd"><h2 id="aT">DEAL ALERTS</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
     <p class="note" id="alStatus" style="margin-top:0"></p>
     <div id="watches"></div>
     <label class="chk"><input type="checkbox" id="anyOrigin"> Alert me for deals from any city, not just my start</label>
@@ -229,14 +214,12 @@ ol{padding-left:1.3em;color:#dcdcdc}ol li{margin:6px 0}
       <p class="note">Every 3 hours, GitHub checks Slickdeals, Secret Flying and The Flight Deal for new posts that match a watched route, and sends a notification for each one. Tapping it opens the deal.</p>
     </details>
   </div>
-</section>
-
-<footer><p>Fare Quest builds pre-filled searches. Live prices, availability and bookings are on each site; fare ranges here are rough estimates.</p></footer>
+</div>
 
 <script>
 {
 /* ---------- world data ---------- */
-const W=1440,H=528,VW=320,VH=180;
+const W=1440,H=528;let VW=320,VH=180;
 const PX=l=>(l+180)*4, PY=l=>(76-l)*4;
 const LAND=[
 [[-168,66],[-162,70],[-156,71.5],[-140,70],[-128,70],[-115,68],[-95,72],[-82,73],[-80,68],[-90,64],[-94,59],[-88,56],[-82,52],[-79,55],[-77,60],[-72,62],[-64,60],[-61,56],[-56,52],[-60,47],[-66,45],[-70,43],[-70,41.5],[-74,40.5],[-76,38],[-76,35],[-81,31],[-80,26],[-81,25],[-83,29],[-85,30],[-90,29],[-95,29],[-97,26],[-97,22],[-95,19],[-91,19],[-90,21],[-87,21],[-88,16],[-84,15],[-83,11],[-80,9],[-77,8],[-80,7],[-85,10],[-87,13],[-92,14],[-96,16],[-105,20],[-106,23],[-109,26],[-112,29],[-114,31],[-112,27],[-110,23],[-114,28],[-117,32],[-121,35],[-124,40],[-124,47],[-123,49],[-128,51],[-133,56],[-140,60],[-148,61],[-154,58],[-158,57],[-162,55],[-158,58],[-164,60],[-166,62],[-163,64]],
@@ -327,9 +310,9 @@ for(let y=4;y<H-6;y+=5)for(let x=0;x<W;x+=5){const jx=x+(hash(x,y)*4|0),jy=y+(ha
 RIDGES.forEach(r=>{for(let k=0;k<r.length-1;k++){const ax=PX(r[k][0]),ay=PY(r[k][1]),bx=PX(r[k+1][0]),by=PY(r[k+1][1]),L=Math.hypot(bx-ax,by-ay);
   for(let s=0;s<L;s+=7){const x=Math.round(ax+(bx-ax)*s/L+(hash(s,k)-.5)*4),y=Math.round(ay+(by-ay)*s/L+(hash(k,s)-.5)*4);if(isLand(x+3,y+4))stamp(t,MTN,x,y)}}});
 /* world thumbnail */
-const ws=VW/W,WH=Math.round(H*ws),WY=Math.round((VH-WH)/2);
-const th=document.createElement('canvas');th.width=VW;th.height=WH;
-const thx=th.getContext('2d');thx.imageSmoothingEnabled=true;thx.imageSmoothingQuality='high';thx.drawImage(tc,0,0,VW,WH);
+let ws=0,WH=0,WY=0;const th=document.createElement('canvas');
+function buildThumb(){ws=VW/W;WH=Math.round(H*ws);WY=Math.round((VH-WH)/2);th.width=VW;th.height=WH;const thx=th.getContext('2d');thx.imageSmoothingEnabled=true;thx.imageSmoothingQuality='high';thx.drawImage(tc,0,0,VW,WH)}
+buildThumb();
 
 /* ---------- sprites (original traveler) ---------- */
 const mirror=rows=>rows.map(r=>r+[...r].reverse().join(''));
@@ -347,6 +330,9 @@ const FLAG=["kccc.","kcccc","kccc.","k....","k....","k....","k...."];
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const C=$('scr'),X=C.getContext('2d');X.imageSmoothingEnabled=false;
+function fit(){const r=C.getBoundingClientRect();if(!r.width||!r.height)return;const k=Math.max(1,Math.min(r.width/320,r.height/180)),nw=Math.round(r.width/k),nh=Math.min(H,Math.round(r.height/k));
+  if(nw!==VW||nh!==VH){VW=nw;VH=nh;C.width=VW;C.height=VH;X.imageSmoothingEnabled=false;buildThumb()}}
+const fitObs=new ResizeObserver(fit);fitObs.observe(C);fit();
 const home=CITIES[0];
 const me={x:home.x,y:home.y+4,dir:'d',anim:0,moving:false};
 let keys={u:0,d:0,l:0,r:0,run:0},target=null,view='local',fly=null,here=null,hov=null,lastMsg='',frame=0,last=0;
@@ -411,7 +397,7 @@ function talk(){let m;
   else if(view==='world')m='Pick any town on the world map to warp there. Press MAP to go back.';
   else if(!from)m='Walk to a town (the red-roof houses) and press <b>A</b> to set where you leave from.';
   else if(!to)m=`Starting from <b>${esc(from.n)}</b>. Now find your destination and press <b>B</b>.`;
-  else m=`Route set: <b>${esc(from.n)}</b> → <b>${esc(to.n)}</b>. Fill in your quest log, then press <b>START</b>.`;
+  else m=`Route set: <b>${esc(from.n)}</b> → <b>${esc(to.n)}</b>. Tap <b>TRIP</b> for dates and options, then <b>START</b>.`+(hasLoot?'<br><button type="button" data-open="loot">SEE DEALS ▶</button>':'');
   if(m!==lastMsg){say.innerHTML=m;lastMsg=m}}
 
 /* ---------- loop ---------- */
@@ -432,10 +418,19 @@ function tick(ts){
   view==='world'?drawWorld():drawLocal();
   talk();requestAnimationFrame(tick)}
 
+/* ---------- pop-up panels ---------- */
+let hasLoot=false,sheet=null,opener=null;
+function openSheet(n){const el=$('sh-'+n);if(!el)return;document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);if(!sheet)opener=document.activeElement;el.hidden=false;sheet=n;keys={u:0,d:0,l:0,r:0,run:0};beep(880,.05);
+  const f=el.querySelector('.x');if(f)f.focus({preventScroll:true})}
+function closeSheet(){if(!sheet)return;$('sh-'+sheet).hidden=true;sheet=null;beep(440,.05);const o=opener&&document.contains(opener)?opener:C;o.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openSheet(o.dataset.open);return}
+  if(e.target.closest('[data-close]')||(e.target.classList&&e.target.classList.contains('sheet')))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet){e.preventDefault();closeSheet()}});
+
 /* ---------- input ---------- */
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 const typing=e=>/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
-addEventListener('keydown',e=>{if(typing(e)||e.metaKey||e.ctrlKey||e.altKey)return;
+addEventListener('keydown',e=>{if(sheet||typing(e)||e.metaKey||e.ctrlKey||e.altKey)return;
   if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault();return}
   if(e.key==='Shift'){keys.run=1;return}
   if(e.repeat)return;
@@ -482,7 +477,7 @@ const syncDates=src=>{const d=pd($('dep').value),r=pd($('ret').value),n=+$('nigh
   $('dhint').textContent=d?(r&&trip==='rt'?`${Math.round((r-d)/864e5)} nights away.`:'Leaving '+d.toDateString()+'.'):'No dates? I\'ll look about 3 weeks out with flexible dates.';save()};
 $('dep').addEventListener('change',()=>syncDates('dep'));$('ret').addEventListener('change',()=>syncDates('ret'));$('nights').addEventListener('input',()=>syncDates('nights'));
 ['flex','pax','cabin','stops','budget','ground'].forEach(id=>$(id).addEventListener('change',save));
-$('quest').addEventListener('submit',e=>{e.preventDefault();search()});
+$('quest').addEventListener('submit',e=>{e.preventDefault();closeSheet();search()});
 
 const KEY='farequest.v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({from:$('from').value,to:$('to').value,trip,dep:$('dep').value,ret:$('ret').value,nights:$('nights').value,flex:$('flex').value,pax:$('pax').value,cabin:$('cabin').value,stops:$('stops').value,budget:$('budget').value,ground:$('ground').value,air:[...picked],me:[me.x,me.y]}))}catch(e){}}
@@ -501,7 +496,7 @@ function search(){
   sfx.go();view='local';
   if(from.x!=null&&to.x!=null){const dx=wrapD(to.x-from.x),dy=to.y-from.y;fly={a:from,b:to,dx,dy,L:Math.hypot(dx,dy),t:0,dur:Math.min(260,90+Math.hypot(dx,dy)*.35),x:from.x,y:from.y,alt:0};
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)fly.t=1;
-    C.scrollIntoView({behavior:'smooth',block:'center'})}
+}
   else reveal()}
 
 const sky=d=>iso(d).slice(2).replace(/-/g,'');
@@ -591,15 +586,15 @@ function reveal(){
     const verdict=!q.budget?'':q.budget>=est.hi?'Your budget covers it comfortably.':q.budget>=est.lo?'Your budget is in range. Watch for a sale.':'Your budget is under the usual range. Try flexible dates, budget airlines, or nearby airports.';
     estHtml=`<div><h3>Typical fare</h3><div class="big">${fmt$(est.lo)} – ${fmt$(est.hi)}</div><div class="bar" role="img" aria-label="Estimated fare range${q.budget?' with your budget marked':''}"><span style="left:${pct(est.lo)}%;width:${pct(est.hi)-pct(est.lo)}%"></span>${q.budget?`<i style="left:${pct(q.budget)}%"></i>`:''}</div>
       <p class="note">A rough estimate for ${q.pax} traveler${q.pax>1?'s':''}, ${q.cabin==='economy'?'economy':cabWord.trim()}, ${q.round?'round trip':'one way'}, from distance and season. It is not a live price. ${q.budget?`The red mark is your $${q.budget.toLocaleString('en-US')} budget. ${verdict}`:''}</p></div>`}
-  const loot=$('loot');loot.hidden=false;
-  loot.innerHTML=`<div class="box"><div class="top"><div><h2>STAGE CLEAR! ${esc(fName.toUpperCase())} → ${esc(tName.toUpperCase())}</h2><p style="margin:0">${esc(when)} · ${q.pax} adult${q.pax>1?'s':''}${airNames.length?' · '+esc(airNames.join(', ')):''}${km?` · ${Math.round(km).toLocaleString('en-US')} km`:''}</p></div><div class="btns" style="margin:0"><button type="button" class="copy" id="wt">★ WATCH</button><button type="button" class="copy" id="cp">COPY LINKS</button></div></div>
+  const loot=$('loot');hasLoot=true;lastMsg='';
+  loot.innerHTML=`<div class="box"><div class="top"><div><h2 style="color:#fff">STAGE CLEAR! ${esc(fName.toUpperCase())} → ${esc(tName.toUpperCase())}</h2><p style="margin:0">${esc(when)} · ${q.pax} adult${q.pax>1?'s':''}${airNames.length?' · '+esc(airNames.join(', ')):''}${km?` · ${Math.round(km).toLocaleString('en-US')} km`:''}</p></div><div class="btns" style="margin:0"><button type="button" class="copy" id="wt">★ WATCH</button><button type="button" class="copy" id="cp">COPY LINKS</button></div></div>
     <div class="est" style="margin-top:18px">${estHtml}<div><h3>Hunter's tips</h3><ul class="tips">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
     <div class="lgrid"><div class="box"><h2>FLIGHT SEARCH</h2>${list(engines)}</div><div class="box"><h2>DEAL HUNTERS</h2>${list(hunters,'r')}</div>
     ${direct.length?`<div class="box"><h2>FLY DIRECT</h2>${list(direct,'g')}</div>`:''}${ground}</div>`;
   const all=[...engines,...hunters,...direct];
   $('cp').onclick=async()=>{const txt=`${fName} → ${tName} (${when})\n`+all.map(([n,,u])=>`${n}: ${u}`).join('\n');try{await navigator.clipboard.writeText(txt);$('cp').textContent='COPIED!'}catch(e){$('cp').textContent='COPY BLOCKED'}setTimeout(()=>$('cp').textContent='COPY LINKS',1800)};
   $('wt').onclick=addWatch;
-  loot.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});save()}
+  openSheet('loot');loot.parentElement.scrollTop=0;save()}
 
 /* ---------- deal alerts ---------- */
 const APP_URL='https://jasonlikezpoopz.github.io/BONUS-STAGE/';
@@ -627,12 +622,12 @@ function renderAlerts(){
 function flash(m){alMsg=m;renderAlerts();setTimeout(()=>{alMsg='';renderAlerts()},4000)}
 function addWatch(){
   const t=parsePlace($('to').value)||to,f=parsePlace($('from').value)||from;
-  if(!t){sfx.no();flash('Pick a destination first: walk to a town and press B, or type one in the quest log.');$('alerts').scrollIntoView({block:'nearest'});return}
+  if(!t){sfx.no();flash('Pick a destination first: walk to a town and press B, or type one in TRIP.');openSheet('alerts');return}
   const any=$('anyOrigin').checked,b=+$('budget').value||0,p=+$('pax').value||1;
   const w={to:t.n,toCode:t.c||null,from:any||!f?null:f.n,fromCode:any||!f?null:f.c||null,max:b?Math.round(b/p):null};
   if(watches.some(x=>x.to===w.to&&x.from===w.from)){watches=watches.map(x=>x.to===w.to&&x.from===w.from?w:x)}else watches.push(w);
   wr(WKEY,watches);sfx.dest();flash(`Watching ${w.from||'any city'} → ${w.to}. Copy the alert setup to GitHub so the checker knows.`);
-  $('alerts').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  openSheet('alerts')}
 $('watchBtn').onclick=addWatch;
 $('watches').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;watches.splice(+b.dataset.i,1);wr(WKEY,watches);beep(330,.08);renderAlerts()});
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
